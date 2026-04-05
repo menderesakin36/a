@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesir Yemek - Restoran Seçimi</title>
+    <style>
+        :root {
+            --primary: #e67e22;
+            --dark: #2c3e50;
+            --light: #f4f4f4;
+        }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--light); color: var(--dark); }
+        header { background: var(--primary); color: white; text-align: center; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        
+        /* Kategori Butonları */
+        .category-selection { display: flex; gap: 10px; margin-bottom: 20px; }
+        .btn-cat { flex: 1; padding: 15px; border: none; border-radius: 8px; background: white; 
+                   font-weight: bold; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: 0.3s; }
+        .btn-cat.active { background: var(--primary); color: white; }
+
+        /* Restoran Kartları */
+        .restaurant-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; 
+                          box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: none; }
+        .restaurant-card.show { display: block; animation: fadeIn 0.5s; }
+        
+        .menu-list { background: #fdf2e9; padding: 10px; border-radius: 5px; margin: 10px 0; font-size: 0.9em; }
+        
+        .map-link { display: inline-block; background: #27ae60; color: white; text-decoration: none; 
+                    padding: 10px 20px; border-radius: 5px; font-weight: bold; width: 100%; text-align: center; box-sizing: border-box; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MESİR YEMEK</h1>
+    <p>Lütfen yemek tercihinizi seçiniz</p>
+</header>
+
+<div class="container">
+    <div class="category-selection">
+        <button class="btn-cat" onclick="filterRes('sicak', this)">Sıcak Yemek</button>
+        <button class="btn-cat" onclick="filterRes('izgara', this)">Izgara</button>
+    </div>
+
+    <div class="restaurant-card sicak">
+        <h3>A Restoran (Sıcak Yemek)</h3>
+        <div class="menu-list">
+            <strong>Günün Menüsü:</strong><br>
+            • Süzme Mercimek Çorbası<br>
+            • Dana Rosto veya İzmir Köfte<br>
+            • Pirinç Pilavı & Mevsim Salatası
+        </div>
+        <a href="https://maps.google.com/?q=40.3345,42.5910" target="_blank" class="map-link">📍 Restorana Git (Harita)</a>
+    </div>
+
+    <div class="restaurant-card sicak">
+        <h3>B Restoran (Sıcak Yemek)</h3>
+        <div class="menu-list">
+            <strong>Günün Menüsü:</strong><br>
+            • Yayla Çorbası<br>
+            • Tas Kebabı veya Orman Kebabı<br>
+            • Bulgur Pilavı & Cacık
+        </div>
+        <a href="https://maps.google.com/?q=40.3350,42.5920" target="_blank" class="map-link">📍 Restorana Git (Harita)</a>
+    </div>
+
+    <div class="restaurant-card izgara">
+        <h3>C Restoran (Izgara)</h3>
+        <div class="menu-list">
+            <strong>Izgara Menüsü:</strong><br>
+            • Karışık Izgara veya Adana Kebap<br>
+            • Közlenmiş Biber & Domates<br>
+            • Ezme Salatası & İçecek
+        </div>
+        <a href="https://maps.google.com/?q=40.3360,42.5930" target="_blank" class="map-link">📍 Restorana Git (Harita)</a>
+    </div>
+
+    <div class="restaurant-card izgara">
+        <h3>D Restoran (Izgara)</h3>
+        <div class="menu-list">
+            <strong>Izgara Menüsü:</strong><br>
+            • Kuzu Şiş veya Tavuk Kanat<br>
+            • Mevsim Salatası<br>
+            • İrmik Helvası & İçecek
+        </div>
+        <a href="https://maps.google.com/?q=40.3370,42.5940" target="_blank" class="map-link">📍 Restorana Git (Harita)</a>
+    </div>
+</div>
+
+<script>
+    function filterRes(category, element) {
+        // Buton renklerini sıfırla
+        document.querySelectorAll('.btn-cat').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+
+        // Tüm kartları gizle
+        document.querySelectorAll('.restaurant-card').forEach(card => {
+            card.classList.remove('show');
+        });
+
+        // Seçilen kategoriyi göster
+        document.querySelectorAll('.' + category).forEach(card => {
+            card.classList.add('show');
+        });
+    }
+</script>
+
+</body>
+</html>
